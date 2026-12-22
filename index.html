@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <script defer src="js/courses.js"></script>
     <script defer src="js/catalog.js"></script>
+    <script defer src="js/account.js"></script>
 </head>
 <body>
     <header class="container">
@@ -18,8 +19,36 @@
         <nav aria-label="Huvudmeny">
             <a href="#kurser">Kurser</a>
             <a href="#om-oss">Om oss</a>
+            <span id="account-status" role="status"></span>
+            <button type="button" class="button" id="account-button">Logga in</button>
         </nav>
     </header>
+
+    <dialog id="account-dialog" aria-labelledby="account-title">
+        <form id="account-form" method="dialog">
+            <h2 id="account-title">Logga in</h2>
+            <p>Det här är en demo. Använd bara påhittade uppgifter och ett unikt testlösenord.</p>
+            <label hidden>Namn
+                <input type="text" name="fullName" autocomplete="name" maxlength="80" required disabled>
+            </label>
+            <label>E-post
+                <input type="email" name="email" autocomplete="username" maxlength="254"
+                       pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required>
+            </label>
+            <label>Lösenord <small id="password-hint" hidden>(minst 8 tecken)</small>
+                <input type="password" name="password" autocomplete="current-password" maxlength="128" required>
+            </label>
+            <label hidden>Upprepa lösenord
+                <input type="password" name="repeat" autocomplete="new-password" maxlength="128" required disabled>
+            </label>
+            <p id="account-error" role="alert"></p>
+            <div class="account-actions">
+                <button class="button" type="submit">Logga in</button>
+                <button type="button" id="cancel-account">Avbryt</button>
+            </div>
+            <button type="button" id="switch-account">Skapa elevkonto</button>
+        </form>
+    </dialog>
 
     <main>
         <div class="intro">

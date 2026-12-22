@@ -103,6 +103,48 @@ h1 span { color: #e66830; }
 
 .button:hover { background: var(--ink); }
 
+button {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--sea);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+button:disabled { opacity: .6; cursor: wait; }
+
+#account-status:empty, #account-error:empty { display: none; }
+
+#account-dialog {
+    width: min(440px, 94%);
+    padding: clamp(18px, 4vw, 32px);
+    border: 0;
+    border-radius: 12px;
+    color: var(--ink);
+}
+
+#account-dialog::backdrop { background: rgb(18 47 56 / 55%); }
+
+#account-form {
+    display: grid;
+    gap: 16px;
+}
+
+#account-error { color: #a12e13; }
+
+.account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+#switch-account {
+    justify-self: start;
+    text-decoration: underline;
+}
+
 #kurser { padding-block: 40px 64px; }
 
 #filters {
@@ -113,14 +155,14 @@ h1 span { color: #e66830; }
     margin-block: 20px 12px;
 }
 
-#filters label { font-weight: 700; }
+#filters label, #account-form label { font-weight: 700; }
 
-#search, #filters select, #clear-filters {
+#search, #filters select, #clear-filters, #account-form input {
     font: inherit;
     color: var(--ink);
 }
 
-#search, #filters select {
+#search, #filters select, #account-form input {
     display: block;
     margin-top: 6px;
     width: 100%;
@@ -292,6 +334,7 @@ footer h2 { font-size: 1.5rem; }
 
 @media (max-width: 720px) {
     header { gap: 10px; }
+    nav { gap: 10px 16px; }
     .course-content { grid-template-columns: 1fr; }
     .intro { padding-block: 30px 45vw; background-size: 145% auto; }
     .intro p { max-width: 100%; font-size: 1rem; }
