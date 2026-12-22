@@ -52,7 +52,7 @@ a {
     font-weight: 700;
 }
 
-a:hover, summary:hover { text-decoration: underline; }
+a:hover { text-decoration: underline; }
 
 :focus-visible {
     outline: 3px solid #bc4e15;
@@ -165,6 +165,7 @@ h1 span { color: #e66830; }
 }
 
 article {
+    position: relative;
     border: 1px solid var(--line);
     border-radius: 12px;
     overflow: hidden;
@@ -197,19 +198,85 @@ h3 {
     margin-block: 5px 8px;
 }
 
-details {
+.course-link {
+    display: flex;
+    justify-content: space-between;
     border-top: 1px solid var(--line);
     margin-top: 16px;
-}
-
-summary {
-    cursor: pointer;
-    color: var(--sea);
-    font-weight: 700;
     padding-top: 14px;
 }
 
-details p, footer p { margin-top: 12px; }
+.course-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+#course-details { padding-block: 24px 64px; }
+
+.course-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.2fr;
+    align-items: start;
+    gap: clamp(24px, 4vw, 56px);
+    margin-top: 24px;
+}
+
+.course-content .image { border-radius: 12px; }
+
+.course-content h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-block: 8px 16px;
+}
+
+.course-content dl {
+    display: flex;
+    gap: 16px 32px;
+    flex-wrap: wrap;
+    margin-block: 24px;
+    padding-block: 16px;
+    border-block: 1px solid var(--line);
+}
+
+.course-content dd, .course-content fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.course-content dt, .course-content legend {
+    font-weight: 700;
+    padding: 0;
+}
+
+.course-content .formats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.course-content label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.course-content label:has(:checked) {
+    border-color: var(--sea);
+    background: var(--sand);
+}
+
+.course-content input {
+    margin: 0;
+    accent-color: var(--sea);
+}
+
+footer p { margin-top: 12px; }
 
 footer {
     background: var(--ink);
@@ -225,6 +292,7 @@ footer h2 { font-size: 1.5rem; }
 
 @media (max-width: 720px) {
     header { gap: 10px; }
+    .course-content { grid-template-columns: 1fr; }
     .intro { padding-block: 30px 45vw; background-size: 145% auto; }
     .intro p { max-width: 100%; font-size: 1rem; }
     #kurser { padding-block: 26px 36px; }

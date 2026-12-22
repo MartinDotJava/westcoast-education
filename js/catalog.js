@@ -7,18 +7,72 @@ const format = document.querySelector("#format");
 const popular = document.querySelector("#popular");
 const result = document.querySelector("#result");
 
+const courseDetails = document.querySelector("#course-details");
+const catalogTitle = document.title;
+
+function fillCourseInfo(container, course) {
+    const start = new Date(course.startDate + "T00:00");
+
+    container.querySelector(".image").className = "image " + course.image;
+    container.querySelector(".number").textContent = course.number + " · " + course.subject;
+    container.querySelector(".title").textContent = course.title;
+    container.querySelector(".duration").textContent = course.days === 1 ? "1 dag" : `${course.days} dagar`;
+    container.querySelector(".date").textContent = start.toLocaleDateString("sv-SE", { dateStyle: "long" });
+    container.querySelector(".price").textContent = course.price.toLocaleString("sv-SE") + " kr";
+}
+
+function courseHash(course) {
+    return "#kurs/" + encodeURIComponent(course.number);
+}
+
 function createCard(course) {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
-    const duration = course.days === 1 ? "1 dag" : `${course.days} dagar`;
-    const start = new Date(course.startDate + "T00:00").toLocaleDateString("sv-SE", { dateStyle: "long" });
+    fillCourseInfo(card, course);
+    card.querySelector(".formats").textContent = course.formats.join(" / ");
 
-    card.querySelector(".image").classList.add(course.image);
-    card.querySelector(".number").textContent = course.number + " · " + course.subject;
-    card.querySelector("h3").textContent = course.title;
-    card.querySelector(".facts").textContent = duration + " · " + course.formats.join(" / ");
-    card.querySelector(".start").textContent = `Start ${start} · ${course.price.toLocaleString("sv-SE")} kr`;
-    card.querySelector("details p").textContent = course.description;
+    const link = card.querySelector(".course-link");
+    link.href = courseHash(course);
+    link.setAttribute("aria-label", "Visa kurs " + course.title);
     return card;
+}
+
+function showCourseDetails(course) {
+    fillCourseInfo(courseDetails, course);
+    courseDetails.querySelector(".description").textContent = course.description;
+
+    const options = courseDetails.querySelector(".formats");
+    const selected = course.formats.includes(format.value) ? format.value : course.formats[0];
+    options.replaceChildren();
+    for (const name of course.formats) {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "course-format";
+        radio.value = name;
+        radio.checked = name === selected;
+        label.append(radio, name);
+        options.append(label);
+    }
+}
+
+function showPage() {
+    const today = new Date().toLocaleDateString("sv-SE");
+    const course = courses.find(item => courseHash(item) === location.hash && item.startDate >= today);
+    document.querySelector(".intro").hidden = Boolean(course);
+    document.querySelector("#kurser").hidden = Boolean(course);
+    courseDetails.hidden = !course;
+
+    if (course) {
+        showCourseDetails(course);
+        document.title = course.title + " | Westcoast Education";
+        courseDetails.querySelector("h1").focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+    } else {
+        document.title = catalogTitle;
+        if (location.hash === "#kurser") {
+            document.querySelector("#kurser").scrollIntoView();
+        }
+    }
 }
 
 function showCourses() {
@@ -59,3 +113,5 @@ document.querySelector("#clear-filters").addEventListener("click", () => {
 });
 
 showCourses();
+window.addEventListener("hashchange", showPage);
+showPage();

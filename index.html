@@ -63,16 +63,43 @@
                 <div class="image" aria-hidden="true"></div>
                 <div class="info">
                     <p class="number"></p>
-                    <h3>Kursnamn</h3>
-                    <p class="facts"></p>
-                    <p class="start"></p>
-                    <details>
-                        <summary>Om kursen</summary>
-                        <p></p>
-                    </details>
+                    <h3 class="title">Kursnamn</h3>
+                    <p><span class="duration"></span> · <span class="formats"></span></p>
+                    <p>Start <span class="date"></span> · <span class="price"></span></p>
+                    <a class="course-link" href="#kurser">Visa kurs <span aria-hidden="true">→</span></a>
                 </div>
             </article>
         </template>
+
+        <div class="container" id="course-details" hidden>
+            <a href="#kurser"><span aria-hidden="true">←</span> Tillbaka till kurserna</a>
+            <div class="course-content">
+                <div class="image" aria-hidden="true"></div>
+                <div>
+                    <p class="number"></p>
+                    <h1 class="title" tabindex="-1">Kursnamn</h1>
+                    <p class="description"></p>
+                    <dl>
+                        <div>
+                            <dt>Kursstart</dt>
+                            <dd class="date"></dd>
+                        </div>
+                        <div>
+                            <dt>Längd</dt>
+                            <dd class="duration"></dd>
+                        </div>
+                        <div>
+                            <dt>Pris</dt>
+                            <dd class="price"></dd>
+                        </div>
+                    </dl>
+                    <fieldset>
+                        <legend>Kursform</legend>
+                        <div class="formats"></div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
     </main>
 
     <footer id="om-oss">
