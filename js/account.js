@@ -74,6 +74,7 @@ function updateAccount() {
     const label = user?.role === "admin" ? "Administratör" : "Elev";
     document.querySelector("#account-status").textContent = user ? `${user.name} · ${label}` : "";
     accountButton.textContent = user ? "Logga ut" : "Logga in";
+    document.dispatchEvent(new Event("accountchange"));
 }
 
 function setRegistration(registering) {

@@ -9,6 +9,7 @@
     <script defer src="js/courses.js"></script>
     <script defer src="js/catalog.js"></script>
     <script defer src="js/account.js"></script>
+    <script defer src="js/booking.js"></script>
 </head>
 <body>
     <header class="container">
@@ -42,11 +43,37 @@
                 <input type="password" name="repeat" autocomplete="new-password" maxlength="128" required disabled>
             </label>
             <p id="account-error" role="alert"></p>
-            <div class="account-actions">
+            <div class="form-actions">
                 <button class="button" type="submit">Logga in</button>
                 <button type="button" id="cancel-account">Avbryt</button>
             </div>
             <button type="button" id="switch-account">Skapa elevkonto</button>
+        </form>
+    </dialog>
+
+    <dialog id="booking-dialog" aria-labelledby="booking-title">
+        <form id="booking-form" method="dialog">
+            <h2 id="booking-title">Boka kurs</h2>
+            <p id="booking-summary"></p>
+            <label>Namn
+                <input type="text" name="fullName" autocomplete="name" maxlength="80" required>
+            </label>
+            <label>Faktureringsadress
+                <input type="text" name="address" placeholder="Gata, postnummer och ort" maxlength="160" required>
+            </label>
+            <label>E-post
+                <input type="email" name="email" autocomplete="email" maxlength="254"
+                       pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required>
+            </label>
+            <label>Mobilnummer
+                <input type="tel" name="mobile" autocomplete="tel" maxlength="24" required>
+            </label>
+            <small>Demobokning. Använd bara påhittade uppgifter.</small>
+            <p id="booking-error" role="alert"></p>
+            <div class="form-actions">
+                <button class="button" type="submit">Bekräfta bokning</button>
+                <button type="button" id="cancel-booking">Avbryt</button>
+            </div>
         </form>
     </dialog>
 
@@ -126,6 +153,10 @@
                         <legend>Kursform</legend>
                         <div class="formats"></div>
                     </fieldset>
+                    <div class="booking">
+                        <button class="button" type="button" id="book-course">Boka kurs</button>
+                        <p id="booking-status" role="status"></p>
+                    </div>
                 </div>
             </div>
         </div>

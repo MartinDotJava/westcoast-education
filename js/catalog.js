@@ -55,9 +55,13 @@ function showCourseDetails(course) {
     }
 }
 
-function showPage() {
+function getSelectedCourse() {
     const today = new Date().toLocaleDateString("sv-SE");
-    const course = courses.find(item => courseHash(item) === location.hash && item.startDate >= today);
+    return courses.find(item => courseHash(item) === location.hash && item.startDate >= today);
+}
+
+function showPage() {
+    const course = getSelectedCourse();
     document.querySelector(".intro").hidden = Boolean(course);
     document.querySelector("#kurser").hidden = Boolean(course);
     courseDetails.hidden = !course;

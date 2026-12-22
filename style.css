@@ -115,9 +115,9 @@ button {
 
 button:disabled { opacity: .6; cursor: wait; }
 
-#account-status:empty, #account-error:empty { display: none; }
+#account-status:empty, dialog [role="alert"]:empty { display: none; }
 
-#account-dialog {
+dialog {
     width: min(440px, 94%);
     padding: clamp(18px, 4vw, 32px);
     border: 0;
@@ -125,16 +125,16 @@ button:disabled { opacity: .6; cursor: wait; }
     color: var(--ink);
 }
 
-#account-dialog::backdrop { background: rgb(18 47 56 / 55%); }
+dialog::backdrop { background: rgb(18 47 56 / 55%); }
 
-#account-form {
+dialog form {
     display: grid;
     gap: 16px;
 }
 
-#account-error { color: #a12e13; }
+dialog [role="alert"] { color: #a12e13; }
 
-.account-actions {
+.form-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
@@ -155,14 +155,14 @@ button:disabled { opacity: .6; cursor: wait; }
     margin-block: 20px 12px;
 }
 
-#filters label, #account-form label { font-weight: 700; }
+#filters label, dialog form label { font-weight: 700; }
 
-#search, #filters select, #clear-filters, #account-form input {
+#search, #filters select, #clear-filters, dialog form input {
     font: inherit;
     color: var(--ink);
 }
 
-#search, #filters select, #account-form input {
+#search, #filters select, dialog form input {
     display: block;
     margin-top: 6px;
     width: 100%;
@@ -317,6 +317,14 @@ h3 {
     margin: 0;
     accent-color: var(--sea);
 }
+
+.booking {
+    margin-top: 20px;
+    color: var(--sea);
+    font-weight: 700;
+}
+
+.button[hidden] { display: none; }
 
 footer p { margin-top: 12px; }
 
