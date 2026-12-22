@@ -1,4 +1,4 @@
-const courses = [
+const initialCourses = [
     {
         number: "JS-101",
         subject: "Programmering",
@@ -72,3 +72,9 @@ const courses = [
         description: "Bygg ett litet bibliotekssystem där du kan låna och lämna tillbaka böcker. Vi använder klasser för böcker och låntagare."
     }
 ];
+
+function getAddedCourses() {
+    return JSON.parse(localStorage.getItem("westcoast.courses") || "[]");
+}
+
+let courses = initialCourses;

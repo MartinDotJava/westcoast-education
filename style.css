@@ -145,6 +145,38 @@ dialog [role="alert"] { color: #a12e13; }
     text-decoration: underline;
 }
 
+#course-dialog { width: min(620px, 94%); }
+
+.course-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 16px;
+}
+
+#course-form fieldset {
+    padding: 0;
+    border: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+#course-form legend { font-weight: 700; }
+
+#course-form fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px 10px 0;
+    cursor: pointer;
+}
+
+#course-form input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--sea);
+}
+
 #kurser { padding-block: 40px 64px; }
 
 #filters {
@@ -157,12 +189,12 @@ dialog [role="alert"] { color: #a12e13; }
 
 #filters label, dialog form label { font-weight: 700; }
 
-#search, #filters select, #clear-filters, dialog form input {
+#search, #filters select, #clear-filters, dialog form :is(input:not([type="checkbox"]), select, textarea) {
     font: inherit;
     color: var(--ink);
 }
 
-#search, #filters select, dialog form input {
+#search, #filters select, dialog form :is(input:not([type="checkbox"]), select, textarea) {
     display: block;
     margin-top: 6px;
     width: 100%;

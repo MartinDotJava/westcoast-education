@@ -10,6 +10,7 @@
     <script defer src="js/catalog.js"></script>
     <script defer src="js/account.js"></script>
     <script defer src="js/booking.js"></script>
+    <script defer src="js/admin.js"></script>
 </head>
 <body>
     <header class="container">
@@ -20,6 +21,7 @@
         <nav aria-label="Huvudmeny">
             <a href="#kurser">Kurser</a>
             <a href="#mina-bokningar" hidden>Mina bokningar</a>
+            <button type="button" id="add-course" hidden>Lägg till kurs</button>
             <a href="#om-oss">Om oss</a>
             <span id="account-status" role="status"></span>
             <button type="button" class="button" id="account-button">Logga in</button>
@@ -74,6 +76,57 @@
             <div class="form-actions">
                 <button class="button" type="submit">Bekräfta bokning</button>
                 <button type="button" id="cancel-booking">Avbryt</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="course-dialog" aria-labelledby="course-title">
+        <form id="course-form" method="dialog">
+            <h2 id="course-title">Lägg till kurs</h2>
+            <label>Kurstitel
+                <input type="text" name="title" maxlength="100" required>
+            </label>
+            <div class="course-fields">
+                <label>Kursnummer
+                    <input type="text" name="number" placeholder="Exempelvis JS-201" maxlength="24" required>
+                </label>
+                <label>Ämne
+                    <input type="text" name="subject" list="subjects" maxlength="50" required>
+                </label>
+                <label>Antal dagar
+                    <input type="number" name="days" min="1" step="1" required>
+                </label>
+                <label>Pris i kronor
+                    <input type="number" name="price" min="0" step="1" required>
+                </label>
+                <label>Kursstart
+                    <input type="date" name="startDate" required>
+                </label>
+                <label>Kursbild
+                    <select name="image" required>
+                        <option value="">Välj bild</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="design">Design</option>
+                        <option value="database">Databas</option>
+                        <option value="security">IT-säkerhet</option>
+                        <option value="java">Java</option>
+                    </select>
+                </label>
+            </div>
+            <datalist id="subjects"></datalist>
+            <label>Beskrivning
+                <textarea name="description" rows="3" maxlength="1000" required></textarea>
+            </label>
+            <fieldset>
+                <legend>Kursform</legend>
+                <label><input type="checkbox" name="formats[]" value="Klassrum"> Klassrum</label>
+                <label><input type="checkbox" name="formats[]" value="Distans"> Distans</label>
+            </fieldset>
+            <p id="course-error" role="alert"></p>
+            <div class="form-actions">
+                <button class="button" type="submit">Spara kurs</button>
+                <button type="button" id="cancel-course">Avbryt</button>
             </div>
         </form>
     </dialog>

@@ -107,9 +107,19 @@ function showCourses() {
         : matches.length === 1 ? "1 kurs" : `${matches.length} kurser`;
 }
 
-const subjects = new Set(courses.map(course => course.subject));
-for (const name of [...subjects].sort((a, b) => a.localeCompare(b, "sv"))) {
-    subject.add(new Option(name));
+function refreshCatalog(added = getAddedCourses()) {
+    courses = [...initialCourses, ...added];
+    const selected = subject.value;
+    const suggestions = document.querySelector("#subjects");
+    const subjects = new Set(courses.map(course => course.subject));
+    subject.options.length = 1;
+    suggestions.replaceChildren();
+    for (const name of [...subjects].sort((a, b) => a.localeCompare(b, "sv"))) {
+        subject.add(new Option(name));
+        suggestions.append(new Option(name, name));
+    }
+    subject.value = selected;
+    showCourses();
 }
 
 filters.addEventListener("input", showCourses);
@@ -122,6 +132,9 @@ document.querySelector("#clear-filters").addEventListener("click", () => {
     search.focus();
 });
 
-showCourses();
+refreshCatalog();
+window.addEventListener("storage", event => {
+    if (event.key === "westcoast.courses") refreshCatalog();
+});
 window.addEventListener("hashchange", showPage);
 showPage();
