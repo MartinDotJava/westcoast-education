@@ -19,6 +19,7 @@
         </a>
         <nav aria-label="Huvudmeny">
             <a href="#kurser">Kurser</a>
+            <a href="#mina-bokningar" hidden>Mina bokningar</a>
             <a href="#om-oss">Om oss</a>
             <span id="account-status" role="status"></span>
             <button type="button" class="button" id="account-button">Logga in</button>
@@ -125,6 +126,21 @@
                     <a class="course-link" href="#kurser">Visa kurs <span aria-hidden="true">→</span></a>
                 </div>
             </article>
+        </template>
+
+        <div class="container" id="mina-bokningar" hidden>
+            <a href="#kurser"><span aria-hidden="true">←</span> Tillbaka till kurserna</a>
+            <h1 tabindex="-1">Mina bokningar</h1>
+            <p id="no-bookings">Du har inga bokningar än.</p>
+            <ul id="booking-list"></ul>
+        </div>
+
+        <template id="booking-item">
+            <li>
+                <span class="number"></span>
+                <strong></strong>
+                <p>Start <span class="date"></span> · <span class="format"></span></p>
+            </li>
         </template>
 
         <div class="container" id="course-details" hidden>

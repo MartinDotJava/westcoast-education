@@ -3,6 +3,9 @@ const bookingStatus = document.querySelector("#booking-status");
 const bookingDialog = document.querySelector("#booking-dialog");
 const bookingForm = document.querySelector("#booking-form");
 const bookingError = document.querySelector("#booking-error");
+const bookingHistory = document.querySelector("#mina-bokningar");
+const bookingList = document.querySelector("#booking-list");
+const bookingLink = document.querySelector('a[href="#mina-bokningar"]');
 let pendingBooking = null;
 
 function getBookings() {
@@ -17,15 +20,49 @@ function findBooking(bookings, user, course) {
     );
 }
 
+function createBookingItem(booking) {
+    const item = document.querySelector("#booking-item").content.firstElementChild.cloneNode(true);
+    const course = courses.find(entry => entry.number === booking.courseNumber);
+    item.querySelector(".number").textContent = booking.courseNumber;
+    item.querySelector("strong").textContent = booking.courseTitle ?? course?.title ?? "Tidigare kurs";
+    item.querySelector(".date").textContent = formatDate(booking.startDate);
+    item.querySelector(".format").textContent = booking.format;
+    return item;
+}
+
+function updateHistory(user) {
+    const isStudent = user?.role === "student";
+    bookingLink.hidden = !isStudent;
+    bookingHistory.hidden = true;
+    bookingList.replaceChildren();
+    if (location.hash !== bookingLink.hash) return;
+
+    if (!isStudent) {
+        location.replace("#kurser");
+        return;
+    }
+
+    const ownBookings = getBookings()
+        .filter(booking => booking.studentEmail === user.email)
+        .sort((a, b) => a.startDate.localeCompare(b.startDate));
+    document.querySelector("#no-bookings").hidden = ownBookings.length > 0;
+    bookingList.append(...ownBookings.map(createBookingItem));
+    bookingHistory.hidden = false;
+    bookingHistory.querySelector("h1").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+}
+
 function updateBooking() {
     bookingDialog.close();
     const course = getSelectedCourse();
     const user = getCurrentUser();
+    updateHistory(user);
     bookingStatus.textContent = "";
     bookButton.hidden = true;
     if (!course) return;
 
     const formatChoices = courseDetails.querySelector("fieldset");
+    if (formatChoices.disabled && !user) showCourseDetails(course);
     formatChoices.disabled = false;
     if (user?.role === "admin") {
         bookingStatus.textContent = "Endast elever kan boka kurser.";
@@ -68,6 +105,7 @@ bookButton.addEventListener("click", () => {
     pendingBooking = {
         studentEmail: user.email,
         courseNumber: course.number,
+        courseTitle: course.title,
         startDate: course.startDate,
         format: selected
     };
@@ -131,9 +169,13 @@ bookingForm.addEventListener("submit", event => {
 document.querySelector("#cancel-booking").addEventListener("click", () => bookingDialog.close());
 bookingDialog.addEventListener("close", () => {
     pendingBooking = null;
+    document.querySelector("#booking-summary").textContent = "";
     bookingForm.reset();
 });
 
 document.addEventListener("accountchange", updateBooking);
 window.addEventListener("hashchange", updateBooking);
+window.addEventListener("pageshow", event => {
+    if (event.persisted) updateAccount();
+});
 updateBooking();

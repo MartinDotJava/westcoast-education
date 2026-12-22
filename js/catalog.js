@@ -10,14 +10,16 @@ const result = document.querySelector("#result");
 const courseDetails = document.querySelector("#course-details");
 const catalogTitle = document.title;
 
-function fillCourseInfo(container, course) {
-    const start = new Date(course.startDate + "T00:00");
+function formatDate(date) {
+    return new Date(date + "T00:00").toLocaleDateString("sv-SE", { dateStyle: "long" });
+}
 
+function fillCourseInfo(container, course) {
     container.querySelector(".image").className = "image " + course.image;
     container.querySelector(".number").textContent = course.number + " · " + course.subject;
     container.querySelector(".title").textContent = course.title;
     container.querySelector(".duration").textContent = course.days === 1 ? "1 dag" : `${course.days} dagar`;
-    container.querySelector(".date").textContent = start.toLocaleDateString("sv-SE", { dateStyle: "long" });
+    container.querySelector(".date").textContent = formatDate(course.startDate);
     container.querySelector(".price").textContent = course.price.toLocaleString("sv-SE") + " kr";
 }
 
@@ -62,11 +64,15 @@ function getSelectedCourse() {
 
 function showPage() {
     const course = getSelectedCourse();
-    document.querySelector(".intro").hidden = Boolean(course);
-    document.querySelector("#kurser").hidden = Boolean(course);
+    const myBookings = location.hash === "#mina-bokningar";
+    const hideCatalog = Boolean(course) || myBookings;
+    document.querySelector(".intro").hidden = hideCatalog;
+    document.querySelector("#kurser").hidden = hideCatalog;
     courseDetails.hidden = !course;
 
-    if (course) {
+    if (myBookings) {
+        document.title = "Mina bokningar | Westcoast Education";
+    } else if (course) {
         showCourseDetails(course);
         document.title = course.title + " | Westcoast Education";
         courseDetails.querySelector("h1").focus({ preventScroll: true });
