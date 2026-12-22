@@ -145,7 +145,17 @@ dialog [role="alert"] { color: #a12e13; }
     text-decoration: underline;
 }
 
-#course-dialog { width: min(620px, 94%); }
+#course-dialog, #participants-dialog { width: min(620px, 94%); }
+
+#participants-dialog form { grid-template-columns: minmax(0, 1fr); }
+#participants-dialog button { justify-self: start; }
+
+#participant-list .format {
+    color: var(--sea);
+    margin-left: 8px;
+}
+
+#participant-list:empty { display: none; }
 
 .course-fields {
     display: grid;
@@ -293,13 +303,13 @@ h3 {
     font-size: clamp(2rem, 4vw, 3rem);
 }
 
-#booking-list {
+#booking-list, #participant-list {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-#booking-list li {
+#booking-list li, #participant-list li {
     padding-block: 18px;
     border-top: 1px solid var(--line);
 }

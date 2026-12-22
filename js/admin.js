@@ -3,14 +3,75 @@ const courseDialog = document.querySelector("#course-dialog");
 const courseForm = document.querySelector("#course-form");
 const courseError = document.querySelector("#course-error");
 
+const participantsButton = document.querySelector("#show-participants");
+const participantsDialog = document.querySelector("#participants-dialog");
+const participantCourse = document.querySelector("#participant-course");
+const participantList = document.querySelector("#participant-list");
+const participantCount = document.querySelector("#participant-count");
+
 function isAdmin() {
     return getCurrentUser()?.role === "admin";
 }
 
 function updateAdmin() {
-    addCourseButton.hidden = !isAdmin();
-    if (addCourseButton.hidden) courseDialog.close();
+    const admin = isAdmin();
+    addCourseButton.hidden = !admin;
+    participantsButton.hidden = !admin;
+    if (!admin) {
+        courseDialog.close();
+        participantsDialog.close();
+        clearParticipants();
+    }
 }
+
+function clearParticipants() {
+    participantList.replaceChildren();
+    participantCount.textContent = "";
+}
+
+function createParticipant(booking) {
+    const item = document.querySelector("#participant-item").content.firstElementChild.cloneNode(true);
+    item.querySelector("strong").textContent = booking.name;
+    item.querySelector(".format").textContent = booking.format;
+    item.querySelector("p").textContent = booking.email;
+    return item;
+}
+
+function showParticipants() {
+    clearParticipants();
+    if (!isAdmin() || !participantsDialog.open) return;
+
+    const course = courses.find(item => item.number === participantCourse.value);
+    if (!course) return;
+
+    const participants = getBookings()
+        .filter(booking => booking.courseNumber === course.number && booking.startDate === course.startDate)
+        .sort((a, b) => a.name.localeCompare(b.name, "sv"));
+    const summary = participants.length
+        ? `${participants.length} deltagare`
+        : "Ingen har bokat kursen än.";
+    participantCount.textContent = `${formatDate(course.startDate)} · ${summary}`;
+    participantList.append(...participants.map(createParticipant));
+}
+
+participantsButton.addEventListener("click", () => {
+    if (!isAdmin()) return;
+    const selected = getSelectedCourse();
+    participantCourse.replaceChildren();
+    for (const course of [...courses].sort((a, b) => a.startDate.localeCompare(b.startDate))) {
+        const label = `${course.number} · ${course.title}`;
+        participantCourse.add(new Option(label, course.number));
+    }
+    if (selected) participantCourse.value = selected.number;
+    participantsDialog.showModal();
+    showParticipants();
+});
+
+participantCourse.addEventListener("change", showParticipants);
+participantsDialog.addEventListener("close", clearParticipants);
+window.addEventListener("storage", event => {
+    if (participantsDialog.open && event.key === "westcoast.bookings") showParticipants();
+});
 
 function readCourse() {
     const data = new FormData(courseForm);
