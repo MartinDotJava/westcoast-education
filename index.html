@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IT-kurser | Westcoast Education</title>
+    <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="js/courses.js"></script>
+    <script defer src="js/catalog.js"></script>
+</head>
+<body>
+    <header class="container">
+        <a class="brand" href="./">
+            <img src="images/mark.svg" width="46" height="44" alt="">
+            Westcoast Education
+        </a>
+        <nav aria-label="Huvudmeny">
+            <a href="#kurser">Kurser</a>
+            <a href="#om-oss">Om oss</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="intro">
+            <div class="container">
+                <h1>IT-kurser på<br>västkusten<span>.</span></h1>
+                <p>Lär dig tillsammans med en lärare och andra deltagare, på plats eller på distans.</p>
+                <a class="button" href="#kurser">Se våra kurser <span aria-hidden="true">↓</span></a>
+            </div>
+        </div>
+
+        <section class="container" id="kurser">
+            <h2>Våra kurser</h2>
+            <noscript>Aktivera JavaScript för att se kurserna.</noscript>
+            <search id="filters">
+                <label>Sök kurs
+                    <input type="search" id="search" placeholder="Titel, kursnummer eller ämne">
+                </label>
+                <label>Ämne
+                    <select id="subject">
+                        <option value="">Alla ämnen</option>
+                    </select>
+                </label>
+                <label>Kursform
+                    <select id="format">
+                        <option value="">Alla kursformer</option>
+                        <option>Klassrum</option>
+                        <option>Distans</option>
+                    </select>
+                </label>
+                <label class="popular">
+                    <input type="checkbox" id="popular"> Endast populära
+                </label>
+                <button type="button" id="clear-filters">Rensa filter</button>
+            </search>
+            <p id="result" role="status"></p>
+            <div id="course-list"></div>
+        </section>
+
+        <template id="course-card">
+            <article>
+                <div class="image" aria-hidden="true"></div>
+                <div class="info">
+                    <p class="number"></p>
+                    <h3>Kursnamn</h3>
+                    <p class="facts"></p>
+                    <p class="start"></p>
+                    <details>
+                        <summary>Om kursen</summary>
+                        <p></p>
+                    </details>
+                </div>
+            </article>
+        </template>
+    </main>
+
+    <footer id="om-oss">
+        <div class="container">
+            <h2>Om Westcoast Education</h2>
+            <p>Vi har utbildat inom IT i snart 40 år. Våra klassrum finns strax norr om Göteborg.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,234 @@
+@font-face {
+    font-family: "DM Sans";
+    src: url("fonts/dm-sans/DMSans_400Regular.ttf");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DM Sans";
+    font-weight: 700;
+    src: url("fonts/dm-sans/DMSans_700Bold.ttf");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Fraunces;
+    font-weight: 700;
+    src: url("fonts/fraunces/Fraunces_700Bold.ttf");
+    font-display: swap;
+}
+
+:root {
+    --ink: #122f38;
+    --sea: #005457;
+    --line: #d7e2e1;
+    --sand: #fcf5e6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    color: var(--ink);
+    font: 1rem/1.5 "DM Sans", sans-serif;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+h1, h2 {
+    font: 700 clamp(1.8rem, 3vw, 2.4rem)/1.1 Fraunces, Georgia, serif;
+    letter-spacing: -.04em;
+}
+
+a {
+    color: var(--sea);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+a:hover, summary:hover { text-decoration: underline; }
+
+:focus-visible {
+    outline: 3px solid #bc4e15;
+    outline-offset: 4px;
+}
+
+header, nav, .brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+header {
+    justify-content: space-between;
+    padding-block: 18px;
+}
+
+.brand {
+    font-size: 1.35rem;
+    color: var(--ink);
+    letter-spacing: -.045em;
+    gap: 10px;
+}
+
+.intro {
+    padding-block: clamp(36px, 4vw, 64px);
+    background: var(--sand) url("images/vastkusten.png") right bottom / auto 100% no-repeat;
+}
+
+h1 { font-size: clamp(3rem, 5vw, 4.8rem); }
+h1 span { color: #e66830; }
+
+.intro p {
+    max-width: min(45%, 400px);
+    font-size: 1.13rem;
+    margin-block: 16px 24px;
+}
+
+.button {
+    display: inline-flex;
+    gap: 20px;
+    padding: 12px 22px;
+    color: white;
+    background: var(--sea);
+    border-radius: 8px;
+}
+
+.button:hover { background: var(--ink); }
+
+#kurser { padding-block: 40px 64px; }
+
+#filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: end;
+    gap: 12px 20px;
+    margin-block: 20px 12px;
+}
+
+#filters label { font-weight: 700; }
+
+#search, #filters select, #clear-filters {
+    font: inherit;
+    color: var(--ink);
+}
+
+#search, #filters select {
+    display: block;
+    margin-top: 6px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #799390;
+    border-radius: 8px;
+    background: white;
+    font-weight: 400;
+}
+
+.popular {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+}
+
+#popular {
+    margin: 0;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--sea);
+}
+
+#clear-filters {
+    grid-column: -2 / -1;
+    justify-self: end;
+    background: none;
+    border: 0;
+    padding: 10px 0;
+    color: var(--sea);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    align-items: start;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+article {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.image {
+    aspect-ratio: 2;
+    background: url("images/kurser.png") 0 0 / 200% 300%;
+}
+
+.python { background-position: 100% 0; }
+.design { background-position: 0 50%; }
+.database { background-position: 100% 50%; }
+.security { background-position: 0 100%; }
+.java { background-position: 100% 100%; }
+
+.info { padding: 20px; }
+
+.number {
+    color: var(--sea);
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+}
+
+h3 {
+    font-size: 1.35rem;
+    letter-spacing: -.03em;
+    line-height: 1.25;
+    margin-block: 5px 8px;
+}
+
+details {
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--sea);
+    font-weight: 700;
+    padding-top: 14px;
+}
+
+details p, footer p { margin-top: 12px; }
+
+footer {
+    background: var(--ink);
+    color: white;
+    padding-block: 36px;
+}
+
+footer h2 { font-size: 1.5rem; }
+
+@media (max-width: 1040px) {
+    .intro { background-size: 108% auto; }
+}
+
+@media (max-width: 720px) {
+    header { gap: 10px; }
+    .intro { padding-block: 30px 45vw; background-size: 145% auto; }
+    .intro p { max-width: 100%; font-size: 1rem; }
+    #kurser { padding-block: 26px 36px; }
+    #filters { grid-template-columns: 1fr auto; gap: 8px; }
+    #filters label:not(.popular) { grid-column: 1 / -1; }
+    #course-list { margin-top: 18px; }
+}
