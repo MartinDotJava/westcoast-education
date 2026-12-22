@@ -79,8 +79,9 @@ function showPage() {
         window.scrollTo(0, 0);
     } else {
         document.title = catalogTitle;
-        if (location.hash === "#kurser") {
-            document.querySelector("#kurser").scrollIntoView();
+        if (location.hash === "#kurser" || location.hash === "#om-oss") {
+            const target = document.querySelector(location.hash);
+            requestAnimationFrame(() => target.scrollIntoView());
         }
     }
 }
